@@ -8,47 +8,68 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: Georgia, "Times New Roman", serif;
     background: #1a1a1a;
     color: #222;
   }
 
+  /* ── Header ── */
   header {
     background: #2c2c2c;
     color: #fff;
-    padding: 1.2em 2em;
+    padding: 1em 1.5em;
     display: flex;
     align-items: center;
-    gap: 1.5em;
+    gap: 1em;
+    flex-wrap: wrap;
   }
-  header a {
+  header a.home {
     color: #aad4f5;
     text-decoration: none;
     font-size: 0.9em;
     font-family: Arial, sans-serif;
+    white-space: nowrap;
   }
-  header a:hover { text-decoration: underline; }
+  header a.home:hover { text-decoration: underline; }
   header h1 {
-    font-size: 1.5em;
+    font-size: 1.4em;
     font-weight: normal;
     letter-spacing: 0.03em;
+    flex: 1;
   }
-  header .count {
-    margin-left: auto;
+  .header-actions {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+  }
+  .btn-header {
+    background: #444;
+    color: #fff;
+    border: 1px solid #666;
+    border-radius: 5px;
+    padding: 0.4em 0.9em;
+    cursor: pointer;
     font-size: 0.85em;
-    color: #aaa;
     font-family: Arial, sans-serif;
+    transition: background 0.2s;
+    white-space: nowrap;
   }
+  .btn-header:hover { background: #555; }
+  .btn-header.primary { background: #1a73e8; border-color: #1a73e8; }
+  .btn-header.primary:hover { background: #1558b0; }
+  .count { font-size: 0.8em; color: #aaa; font-family: Arial, sans-serif; }
 
+  /* ── Grid ── */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-    padding: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    padding: 20px;
     max-width: 1600px;
     margin: 0 auto;
   }
 
+  /* ── Card ── */
   .card {
     background: #fff;
     border-radius: 6px;
@@ -56,11 +77,13 @@
     box-shadow: 0 2px 10px rgba(0,0,0,0.5);
     display: flex;
     flex-direction: column;
+    position: relative;
   }
   .photo-wrap {
     aspect-ratio: 4/3;
     overflow: hidden;
     background: #000;
+    cursor: pointer;
   }
   .photo-wrap img {
     width: 100%;
@@ -72,10 +95,11 @@
   .card:hover .photo-wrap img { transform: scale(1.03); }
 
   .caption {
-    padding: 12px 14px 14px;
+    padding: 10px 12px 12px;
     display: flex;
     flex-direction: column;
     gap: 3px;
+    flex: 1;
   }
   .venue {
     font-size: 1em;
@@ -83,28 +107,230 @@
     color: #111;
     line-height: 1.3;
   }
-  .venue.unknown {
-    font-style: italic;
-    color: #aaa;
-    font-weight: normal;
-  }
-  .location {
-    font-size: 0.82em;
-    color: #555;
-    font-family: Arial, sans-serif;
-  }
-  .datetime {
+  .venue.unknown { font-style: italic; color: #aaa; font-weight: normal; }
+  .location { font-size: 0.82em; color: #555; font-family: Arial, sans-serif; }
+  .datetime { font-size: 0.75em; color: #999; font-family: Arial, sans-serif; margin-top: 2px; }
+
+  /* ── Edit button ── */
+  .edit-btn {
+    display: none;
+    margin-top: 8px;
+    align-self: flex-start;
+    background: none;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    padding: 3px 10px;
     font-size: 0.75em;
-    color: #999;
+    color: #666;
+    cursor: pointer;
     font-family: Arial, sans-serif;
-    margin-top: 2px;
+    transition: border-color 0.2s, color 0.2s;
   }
+  .card:hover .edit-btn { display: inline-block; }
+  .edit-btn:hover { border-color: #1a73e8; color: #1a73e8; }
+
+  /* ── Edit form ── */
+  .edit-form {
+    display: none;
+    padding: 10px 12px 12px;
+    border-top: 1px solid #eee;
+    background: #f9f9f9;
+    gap: 6px;
+    flex-direction: column;
+  }
+  .edit-form.open { display: flex; }
+  .edit-form label {
+    font-size: 0.72em;
+    color: #888;
+    font-family: Arial, sans-serif;
+    margin-bottom: 1px;
+  }
+  .edit-form input {
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-family: Arial, sans-serif;
+    width: 100%;
+  }
+  .edit-form input:focus { outline: none; border-color: #1a73e8; }
+  .edit-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .btn-save {
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 0.82em;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+  }
+  .btn-save:hover { background: #1558b0; }
+  .btn-cancel {
+    background: none;
+    color: #666;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 0.82em;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+  }
+  .btn-cancel:hover { background: #eee; }
+  .edited-badge {
+    display: inline-block;
+    font-size: 0.65em;
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-family: Arial, sans-serif;
+  }
+
+  /* ── Slideshow ── */
+  #slideshow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #slideshow.open { display: flex; }
+  #ss-img-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 60px 80px 10px;
+    min-height: 0;
+  }
+  #ss-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+  }
+  #ss-caption {
+    text-align: center;
+    padding: 14px 20px 20px;
+    color: #fff;
+  }
+  #ss-venue {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  #ss-venue.unknown { font-style: italic; color: #aaa; font-weight: normal; font-size: 1.1em; }
+  #ss-location { font-size: 1em; color: #ccc; font-family: Arial, sans-serif; margin-bottom: 3px; }
+  #ss-datetime { font-size: 0.85em; color: #888; font-family: Arial, sans-serif; }
+  #ss-counter { font-size: 0.8em; color: #666; font-family: Arial, sans-serif; margin-top: 6px; }
+
+  .ss-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: none;
+    font-size: 2.5em;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 1001;
+  }
+  .ss-nav:hover { background: rgba(255,255,255,0.25); }
+  #ss-prev { left: 14px; }
+  #ss-next { right: 14px; }
+  #ss-close {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: none;
+    font-size: 1.4em;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    transition: background 0.2s;
+  }
+  #ss-close:hover { background: rgba(255,255,255,0.25); }
+  #ss-edit-btn {
+    margin-top: 8px;
+    background: none;
+    border: 1px solid #555;
+    color: #aaa;
+    border-radius: 4px;
+    padding: 4px 14px;
+    font-size: 0.8em;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  #ss-edit-btn:hover { border-color: #aad4f5; color: #aad4f5; }
+
+  /* ── Export modal ── */
+  #export-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+  }
+  #export-modal.open { display: flex; }
+  #export-box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    width: min(560px, 90vw);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #export-box h2 { font-size: 1.1em; }
+  #export-box p { font-size: 0.85em; color: #555; font-family: Arial, sans-serif; }
+  #export-box textarea {
+    width: 100%;
+    height: 200px;
+    font-size: 0.78em;
+    font-family: monospace;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+  }
+  .export-actions { display: flex; gap: 8px; }
 
   /* ── Print ── */
   @media print {
     @page { size: letter portrait; margin: 0.4in; }
     body { background: #fff; }
-    header { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header, #slideshow, #export-modal { display: none !important; }
+    .edit-btn, .edit-form, .edited-badge { display: none !important; }
     .grid { display: block; padding: 0; }
     .card {
       page-break-after: always;
@@ -115,10 +341,7 @@
       flex-direction: column;
       height: calc(100vh - 0.8in);
     }
-    .photo-wrap {
-      aspect-ratio: unset;
-      flex: 1;
-    }
+    .photo-wrap { aspect-ratio: unset; flex: 1; }
     .photo-wrap img { object-fit: contain; }
   }
 </style>
@@ -126,674 +349,234 @@
 <body>
 
 <header>
-  <a href="../index.html">&larr; Home</a>
+  <a href="../index.html" class="home">&larr; Home</a>
   <h1>Hand Dryer Collection</h1>
-  <span class="count">66 locations</span>
+  <div class="header-actions">
+    <button class="btn-header primary" id="btn-slideshow">&#9654; Slideshow</button>
+    <button class="btn-header" id="btn-export">&#8681; Export Edits</button>
+    <span class="count">66 locations</span>
+  </div>
 </header>
 
-<div class="grid">
+<div class="grid" id="grid"></div>
 
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2331.jpg" alt="Propel Swim Academy" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Propel Swim Academy</div>
-        <div class="location">South Riding, Virginia, United States</div>
-        <div class="datetime">September 03, 2024 &nbsp;·&nbsp; 5:59 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2338.jpg" alt="AT&T Kiosk in Costco" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">AT&T Kiosk in Costco</div>
-        <div class="location">Chantilly, Virginia, United States</div>
-        <div class="datetime">September 04, 2024 &nbsp;·&nbsp; 6:36 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2483.jpg" alt="Perch and Roost Cafe" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Perch and Roost Cafe</div>
-        <div class="location">Dulles, Virginia, United States</div>
-        <div class="datetime">September 09, 2024 &nbsp;·&nbsp; 4:11 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2485.jpg" alt="Potbelly" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Potbelly</div>
-        <div class="location">Dulles, Virginia, United States</div>
-        <div class="datetime">September 09, 2024 &nbsp;·&nbsp; 5:07 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2613.jpg" alt="La Cuchara de Ruth. Restaurant" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">La Cuchara de Ruth. Restaurant</div>
-        <div class="location">Carneys Point Township, New Jersey, United States</div>
-        <div class="datetime">September 15, 2024 &nbsp;·&nbsp; 7:13 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2616.jpg" alt="Panera Bread" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Panera Bread</div>
-        <div class="location">Abingdon, Maryland, United States</div>
-        <div class="datetime">September 15, 2024 &nbsp;·&nbsp; 8:59 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2667.jpg" alt="Gum Spring Library" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Gum Spring Library</div>
-        <div class="location">Stone Ridge, Virginia, United States</div>
-        <div class="datetime">October 02, 2024 &nbsp;·&nbsp; 7:16 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241013_160844.jpg" alt="Bath & Body Works" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Bath & Body Works</div>
-        <div class="location">Leesburg, Virginia, United States</div>
-        <div class="datetime">October 13, 2024 &nbsp;·&nbsp; 4:08 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241027_193409.jpg" alt="Hand dryer" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue unknown">Location unknown</div>
-        
-        <div class="datetime">October 27, 2024 &nbsp;·&nbsp; 7:34 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241029_095612.jpg" alt="Hand dryer" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue unknown">Location unknown</div>
-        
-        <div class="datetime">October 29, 2024 &nbsp;·&nbsp; 9:56 AM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241029_161233.jpg" alt="Gallery of Tapestries" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Gallery of Tapestries</div>
-        <div class="location">Città del Vaticano, Lazio, Vatican City</div>
-        <div class="datetime">October 29, 2024 &nbsp;·&nbsp; 4:12 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241029_161237.jpg" alt="Gallery of Tapestries" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Gallery of Tapestries</div>
-        <div class="location">Città del Vaticano, Lazio, Vatican City</div>
-        <div class="datetime">October 29, 2024 &nbsp;·&nbsp; 4:12 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241029_161257.jpg" alt="Gallery of Tapestries" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Gallery of Tapestries</div>
-        <div class="location">Città del Vaticano, Lazio, Vatican City</div>
-        <div class="datetime">October 29, 2024 &nbsp;·&nbsp; 4:12 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241103_164158.jpg" alt="Hotel Bisanzio" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Hotel Bisanzio</div>
-        <div class="location">Venezia, Veneto, Italy</div>
-        <div class="datetime">November 03, 2024 &nbsp;·&nbsp; 4:41 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/20241104_165030(0).jpg" alt="Hand dryer" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue unknown">Location unknown</div>
-        
-        <div class="datetime">November 04, 2024 &nbsp;·&nbsp; 4:50 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2823.jpg" alt="Walmart Supercenter" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Walmart Supercenter</div>
-        <div class="location">Sterling, Virginia, United States</div>
-        <div class="datetime">November 08, 2024 &nbsp;·&nbsp; 6:46 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2949.jpg" alt="Dunkin'" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Dunkin'</div>
-        <div class="location">Lexington, Virginia, United States</div>
-        <div class="datetime">November 24, 2024 &nbsp;·&nbsp; 3:41 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2956.jpg" alt="McDonald's" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">McDonald's</div>
-        <div class="location">Sevierville, Tennessee, United States</div>
-        <div class="datetime">November 24, 2024 &nbsp;·&nbsp; 8:25 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2962.jpg" alt="Waffle House" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Waffle House</div>
-        <div class="location">Eufaula, Alabama, United States</div>
-        <div class="datetime">November 27, 2024 &nbsp;·&nbsp; 8:26 AM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_2994.jpg" alt="CAVA" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">CAVA</div>
-        <div class="location">Panama City Beach, Florida, United States</div>
-        <div class="datetime">November 28, 2024 &nbsp;·&nbsp; 9:49 AM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3009.jpg" alt="Dunkin'" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Dunkin'</div>
-        <div class="location">Panama City Beach, Florida, United States</div>
-        <div class="datetime">November 29, 2024 &nbsp;·&nbsp; 10:56 AM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3024.jpg" alt="Ebro Card Casino & Racebook" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Ebro Card Casino & Racebook</div>
-        <div class="location">Ebro, Florida, United States</div>
-        <div class="datetime">November 29, 2024 &nbsp;·&nbsp; 8:46 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3097.jpg" alt="Starbucks Coffee Company" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Starbucks Coffee Company</div>
-        <div class="location">Columbus, Georgia, United States</div>
-        <div class="datetime">December 01, 2024 &nbsp;·&nbsp; 1:37 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3098.jpg" alt="Starbucks Coffee Company" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Starbucks Coffee Company</div>
-        <div class="location">Columbus, Georgia, United States</div>
-        <div class="datetime">December 01, 2024 &nbsp;·&nbsp; 1:37 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3099.jpg" alt="Starbucks Coffee Company" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Starbucks Coffee Company</div>
-        <div class="location">Suwanee, Georgia, United States</div>
-        <div class="datetime">December 01, 2024 &nbsp;·&nbsp; 4:58 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3102.jpg" alt="Sheetz" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Sheetz</div>
-        <div class="location">Thomasville, North Carolina, United States</div>
-        <div class="datetime">December 02, 2024 &nbsp;·&nbsp; 5:24 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3104.jpg" alt="Tesla Supercharger" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Tesla Supercharger</div>
-        <div class="location">Lynchburg, Virginia, United States</div>
-        <div class="datetime">December 02, 2024 &nbsp;·&nbsp; 7:57 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3155.jpg" alt="New Balance Factory Store" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">New Balance Factory Store</div>
-        <div class="location">Leesburg, Virginia, United States</div>
-        <div class="datetime">December 22, 2024 &nbsp;·&nbsp; 5:10 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3169.jpg" alt="Shell" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Shell</div>
-        <div class="location">Baltimore, Maryland, United States</div>
-        <div class="datetime">December 23, 2024 &nbsp;·&nbsp; 6:28 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3443.jpg" alt="Pier 5 Market" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Pier 5 Market</div>
-        <div class="location">Miami, Florida, United States</div>
-        <div class="datetime">December 27, 2024 &nbsp;·&nbsp; 11:12 AM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3587.jpg" alt="Primo Water Refill & Exchange" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Primo Water Refill & Exchange</div>
-        <div class="location">Leesburg, Virginia, United States</div>
-        <div class="datetime">January 20, 2025 &nbsp;·&nbsp; 1:37 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3597.jpg" alt="The Home Depot" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">The Home Depot</div>
-        <div class="location">Chantilly, Virginia, United States</div>
-        <div class="datetime">January 25, 2025 &nbsp;·&nbsp; 6:06 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3627.jpg" alt="IHOP" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">IHOP</div>
-        <div class="location">Sterling, Virginia, United States</div>
-        <div class="datetime">February 02, 2025 &nbsp;·&nbsp; 1:12 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3690.jpg" alt="Bif Furniture" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Bif Furniture</div>
-        <div class="location">Fairfax, Virginia, United States</div>
-        <div class="datetime">February 15, 2025 &nbsp;·&nbsp; 6:19 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3702.jpg" alt="Taco Bell" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Taco Bell</div>
-        <div class="location">Leesburg, Virginia, United States</div>
-        <div class="datetime">February 16, 2025 &nbsp;·&nbsp; 3:03 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3731.jpg" alt="Windy City Wire" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Windy City Wire</div>
-        <div class="location">Sterling, Virginia, United States</div>
-        <div class="datetime">February 24, 2025 &nbsp;·&nbsp; 12:24 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3807.jpg" alt="ATM" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">ATM</div>
-        <div class="location">College Park, Maryland, United States</div>
-        <div class="datetime">March 22, 2025 &nbsp;·&nbsp; 6:37 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3808.jpg" alt="Male Bathroom" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Male Bathroom</div>
-        <div class="location">College Park, Maryland, United States</div>
-        <div class="datetime">March 22, 2025 &nbsp;·&nbsp; 6:37 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3852.jpg" alt="Fair Price International Market Loudoun" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Fair Price International Market Loudoun</div>
-        <div class="location">Dulles, Virginia, United States</div>
-        <div class="datetime">April 01, 2025 &nbsp;·&nbsp; 8:14 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_3948.jpg" alt="Sri Siva Vishnu Temple" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Sri Siva Vishnu Temple</div>
-        <div class="location">Lanham, Maryland, United States</div>
-        <div class="datetime">April 06, 2025 &nbsp;·&nbsp; 2:28 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_4058.jpg" alt="South Carson Rest Area" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">South Carson Rest Area</div>
-        <div class="location">Dinwiddie, Virginia, United States</div>
-        <div class="datetime">April 12, 2025 &nbsp;·&nbsp; 5:37 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_4863.jpg" alt="Country Oven" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Country Oven</div>
-        <div class="location">Herndon, Virginia, United States</div>
-        <div class="datetime">May 07, 2025 &nbsp;·&nbsp; 7:53 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_4865.jpg" alt="Country Oven" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Country Oven</div>
-        <div class="location">Herndon, Virginia, United States</div>
-        <div class="datetime">May 07, 2025 &nbsp;·&nbsp; 7:53 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5422.jpg" alt="N1" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">N1</div>
-        <div class="location">Vík, Mýrdalshreppur, Iceland</div>
-        <div class="datetime">May 31, 2025 &nbsp;·&nbsp; 5:13 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5474.jpg" alt="Jökulsárlón Glacier Lagoon Boat Tours and Cafe" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Jökulsárlón Glacier Lagoon Boat Tours and Cafe</div>
-        <div class="location">Höfn, Sveitarfélagið Hornafjörður, Iceland</div>
-        <div class="datetime">June 01, 2025 &nbsp;·&nbsp; 12:27 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5497.jpg" alt="Krónan Vík" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Krónan Vík</div>
-        <div class="location">Vík, Mýrdalshreppur, Iceland</div>
-        <div class="datetime">June 01, 2025 &nbsp;·&nbsp; 5:58 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5511.jpg" alt="Orkan" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Orkan</div>
-        <div class="location">Hvolsvöllur, Rangárþing eystra, Iceland</div>
-        <div class="datetime">June 01, 2025 &nbsp;·&nbsp; 7:54 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5528.jpg" alt="KFC" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">KFC</div>
-        <div class="location">Njarðvík, Reykjanesbær, Iceland</div>
-        <div class="datetime">June 02, 2025 &nbsp;·&nbsp; 1:51 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5664.jpg" alt="National Aquarium Gift Shop" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">National Aquarium Gift Shop</div>
-        <div class="location">Baltimore, Maryland, United States</div>
-        <div class="datetime">June 07, 2025 &nbsp;·&nbsp; 2:35 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5721.jpg" alt="Burger King" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Burger King</div>
-        <div class="location">Luray, Virginia, United States</div>
-        <div class="datetime">June 08, 2025 &nbsp;·&nbsp; 1:06 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5921.jpg" alt="Bath & Body Works" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Bath & Body Works</div>
-        <div class="location">Leesburg, Virginia, United States</div>
-        <div class="datetime">June 15, 2025 &nbsp;·&nbsp; 5:36 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5932.jpg" alt="Michaels" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Michaels</div>
-        <div class="location">Dulles, Virginia, United States</div>
-        <div class="datetime">June 19, 2025 &nbsp;·&nbsp; 8:45 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5937.jpg" alt="Arby's" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Arby's</div>
-        <div class="location">Chantilly, Virginia, United States</div>
-        <div class="datetime">June 20, 2025 &nbsp;·&nbsp; 8:29 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5994.jpg" alt="Washington Monument Lodge" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Washington Monument Lodge</div>
-        <div class="location">Washington, District of Columbia, United States</div>
-        <div class="datetime">June 22, 2025 &nbsp;·&nbsp; 6:06 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_5995.jpg" alt="Washington Monument Lodge" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Washington Monument Lodge</div>
-        <div class="location">Washington, District of Columbia, United States</div>
-        <div class="datetime">June 22, 2025 &nbsp;·&nbsp; 6:07 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6106.jpg" alt="Dunkin'" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Dunkin'</div>
-        <div class="location">Waynesburg, Pennsylvania, United States</div>
-        <div class="datetime">June 26, 2025 &nbsp;·&nbsp; 6:17 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6354.jpg" alt="Sri Venkateswara Temple" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Sri Venkateswara Temple</div>
-        <div class="location">Pittsburgh, Pennsylvania, United States</div>
-        <div class="datetime">June 27, 2025 &nbsp;·&nbsp; 2:38 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6379.jpg" alt="Sheraton Pittsburgh Hotel at Station Square" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Sheraton Pittsburgh Hotel at Station Square</div>
-        <div class="location">Pittsburgh, Pennsylvania, United States</div>
-        <div class="datetime">June 27, 2025 &nbsp;·&nbsp; 5:38 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6419.jpg" alt="Taco Bell / KFC" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Taco Bell / KFC</div>
-        <div class="location">Dunkirk, New York, United States</div>
-        <div class="datetime">June 28, 2025 &nbsp;·&nbsp; 1:07 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6536.jpg" alt="Murugan Cafe | South Indian Vegetarian Restaurant" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Murugan Cafe | South Indian Vegetarian Restaurant</div>
-        <div class="location">Niagara Falls, New York, United States</div>
-        <div class="datetime">June 28, 2025 &nbsp;·&nbsp; 10:27 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6610.jpg" alt="Raunaq Mela/Market Fresh Food Court" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Raunaq Mela/Market Fresh Food Court</div>
-        <div class="location">Sterling, Virginia, United States</div>
-        <div class="datetime">July 04, 2025 &nbsp;·&nbsp; 11:18 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6633.jpg" alt="Virginia Tire & Auto of Ashburn Farms" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Virginia Tire & Auto of Ashburn Farms</div>
-        <div class="location">Ashburn, Virginia, United States</div>
-        <div class="datetime">July 05, 2025 &nbsp;·&nbsp; 12:10 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6696.jpg" alt="Hal & Berni Hanson Park Playground" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Hal & Berni Hanson Park Playground</div>
-        <div class="location">Aldie, Virginia, United States</div>
-        <div class="datetime">July 10, 2025 &nbsp;·&nbsp; 8:58 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6809.jpg" alt="Burger King" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Burger King</div>
-        <div class="location">Columbia, Maryland, United States</div>
-        <div class="datetime">August 06, 2025 &nbsp;·&nbsp; 1:03 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6812.jpg" alt="Dunkin'" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Dunkin'</div>
-        <div class="location">Sterling, Virginia, United States</div>
-        <div class="datetime">August 07, 2025 &nbsp;·&nbsp; 5:42 PM</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="photo-wrap">
-        <img src="photos/IMG_6877.jpg" alt="Biryani Hub" loading="lazy">
-      </div>
-      <div class="caption">
-        <div class="venue">Biryani Hub</div>
-        <div class="location">Norfolk, Virginia, United States</div>
-        <div class="datetime">August 15, 2025 &nbsp;·&nbsp; 9:42 PM</div>
-      </div>
-    </div>
+<!-- Slideshow overlay -->
+<div id="slideshow">
+  <button class="ss-nav" id="ss-prev">&#8249;</button>
+  <div id="ss-img-wrap">
+    <img id="ss-img" src="" alt="">
+  </div>
+  <div id="ss-caption">
+    <div id="ss-venue"></div>
+    <div id="ss-location"></div>
+    <div id="ss-datetime"></div>
+    <button id="ss-edit-btn">&#9998; Edit location</button>
+    <div id="ss-counter"></div>
+  </div>
+  <button class="ss-nav" id="ss-next">&#8250;</button>
+  <button id="ss-close">&#10005;</button>
 </div>
 
+<!-- Export modal -->
+<div id="export-modal">
+  <div id="export-box">
+    <h2>Export Location Edits</h2>
+    <p>Copy this JSON and share it to apply your corrections permanently to the album.</p>
+    <textarea id="export-text" readonly></textarea>
+    <div class="export-actions">
+      <button class="btn-save" id="btn-copy">Copy to clipboard</button>
+      <button class="btn-cancel" id="btn-close-export">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PHOTOS = [{"filename": "IMG_2331.jpg", "original": "IMG_2331.HEIC", "date": "September 03, 2024", "time": "5:59 PM", "raw_datetime": "2024:09:03 17:59:27", "lat": 38.92381944444444, "lon": -77.50998055555556, "venue": "Propel Swim Academy", "city": "South Riding", "state": "Virginia", "country": "United States"}, {"filename": "IMG_2338.jpg", "original": "IMG_2338.HEIC", "date": "September 04, 2024", "time": "6:36 PM", "raw_datetime": "2024:09:04 18:36:48", "lat": 38.89519444444444, "lon": -77.44265, "venue": "AT&T Kiosk in Costco", "city": "Chantilly", "state": "Virginia", "country": "United States"}, {"filename": "IMG_2483.jpg", "original": "IMG_2483.HEIC", "date": "September 09, 2024", "time": "4:11 PM", "raw_datetime": "2024:09:09 16:11:34", "lat": 38.951861111111114, "lon": -77.44632777777778, "venue": "Perch and Roost Cafe", "city": "Dulles", "state": "Virginia", "country": "United States"}, {"filename": "IMG_2485.jpg", "original": "IMG_2485.HEIC", "date": "September 09, 2024", "time": "5:07 PM", "raw_datetime": "2024:09:09 17:07:15", "lat": 38.94546944444444, "lon": -77.45090555555556, "venue": "Potbelly", "city": "Dulles", "state": "Virginia", "country": "United States"}, {"filename": "IMG_2613.jpg", "original": "IMG_2613.HEIC", "date": "September 15, 2024", "time": "7:13 PM", "raw_datetime": "2024:09:15 19:13:35", "lat": 39.68507777777778, "lon": -75.48296388888889, "venue": "La Cuchara de Ruth. Restaurant", "city": "Carneys Point Township", "state": "New Jersey", "country": "United States"}, {"filename": "IMG_2616.jpg", "original": "IMG_2616.HEIC", "date": "September 15, 2024", "time": "8:59 PM", "raw_datetime": "2024:09:15 20:59:12", "lat": 39.46899166666667, "lon": -76.30939444444444, "venue": "Panera Bread", "city": "Abingdon", "state": "Maryland", "country": "United States"}, {"filename": "IMG_2667.jpg", "original": "IMG_2667.HEIC", "date": "October 02, 2024", "time": "7:16 PM", "raw_datetime": "2024:10:02 19:16:36", "lat": 38.937663888888885, "lon": -77.54586666666667, "venue": "Gum Spring Library", "city": "Stone Ridge", "state": "Virginia", "country": "United States"}, {"filename": "20241013_160844.jpg", "original": "20241013_160844.jpg", "date": "October 13, 2024", "time": "4:08 PM", "raw_datetime": "2024:10:13 16:08:44", "lat": 39.105883499722225, "lon": -77.53888229972222, "venue": "Bath & Body Works", "city": "Leesburg", "state": "Virginia", "country": "United States"}, {"filename": "20241027_193409.jpg", "original": "20241027_193409.jpg", "date": "October 27, 2024", "time": "7:34 PM", "raw_datetime": "2024:10:27 19:34:09", "lat": null, "lon": null, "venue": "", "city": "", "state": "", "country": ""}, {"filename": "20241029_095612.jpg", "original": "20241029_095612.jpg", "date": "October 29, 2024", "time": "9:56 AM", "raw_datetime": "2024:10:29 09:56:12", "lat": null, "lon": null, "venue": "", "city": "", "state": "", "country": ""}, {"filename": "20241029_161233.jpg", "original": "20241029_161233.jpg", "date": "October 29, 2024", "time": "4:12 PM", "raw_datetime": "2024:10:29 16:12:33", "lat": 41.904780699999996, "lon": 12.454112799999999, "venue": "Gallery of Tapestries", "city": "Città del Vaticano", "state": "Lazio", "country": "Vatican City"}, {"filename": "20241029_161237.jpg", "original": "20241029_161237.jpg", "date": "October 29, 2024", "time": "4:12 PM", "raw_datetime": "2024:10:29 16:12:37", "lat": 41.904780699999996, "lon": 12.454112799999999, "venue": "Gallery of Tapestries", "city": "Città del Vaticano", "state": "Lazio", "country": "Vatican City"}, {"filename": "20241029_161257.jpg", "original": "20241029_161257.jpg", "date": "October 29, 2024", "time": "4:12 PM", "raw_datetime": "2024:10:29 16:12:57", "lat": 41.904780699999996, "lon": 12.454112799999999, "venue": "Gallery of Tapestries", "city": "Città del Vaticano", "state": "Lazio", "country": "Vatican City"}, {"filename": "20241103_164158.jpg", "original": "20241103_164158.jpg", "date": "November 03, 2024", "time": "4:41 PM", "raw_datetime": "2024:11:03 16:41:58", "lat": 45.43489749972222, "lon": 12.3451766, "venue": "Hotel Bisanzio", "city": "Venezia", "state": "Veneto", "country": "Italy"}, {"filename": "20241104_165030(0).jpg", "original": "20241104_165030(0).jpg", "date": "November 04, 2024", "time": "4:50 PM", "raw_datetime": "2024:11:04 16:50:30", "lat": null, "lon": null, "venue": "", "city": "", "state": "", "country": ""}, {"filename": "IMG_2823.jpg", "original": "IMG_2823.HEIC", "date": "November 08, 2024", "time": "6:46 PM", "raw_datetime": "2024:11:08 18:46:11", "lat": 38.936027777777774, "lon": -77.52329166666667, "venue": "Walmart Supercenter", "city": "Sterling", "state": "Virginia", "country": "United States"}, {"filename": "IMG_2949.jpg", "original": "IMG_2949.HEIC", "date": "November 24, 2024", "time": "3:41 PM", "raw_datetime": "2024:11:24 15:41:11", "lat": 37.79942777777777, "lon": -79.41657222222223, "venue": "Dunkin'", "city": "Lexington", "state": "Virginia", "country": "United States"}, {"filename": "IMG_2956.jpg", "original": "IMG_2956.HEIC", "date": "November 24, 2024", "time": "8:25 PM", "raw_datetime": "2024:11:24 20:25:55", "lat": 35.98603055555556, "lon": -83.60596388888888, "venue": "McDonald's", "city": "Sevierville", "state": "Tennessee", "country": "United States"}, {"filename": "IMG_2962.jpg", "original": "IMG_2962.HEIC", "date": "November 27, 2024", "time": "8:26 AM", "raw_datetime": "2024:11:27 08:26:56", "lat": 31.873227777777778, "lon": -85.15373333333334, "venue": "Waffle House", "city": "Eufaula", "state": "Alabama", "country": "United States"}, {"filename": "IMG_2994.jpg", "original": "IMG_2994.HEIC", "date": "November 28, 2024", "time": "9:49 AM", "raw_datetime": "2024:11:28 09:49:44", "lat": 30.222069444444443, "lon": -85.86673611111111, "venue": "CAVA", "city": "Panama City Beach", "state": "Florida", "country": "United States"}, {"filename": "IMG_3009.jpg", "original": "IMG_3009.HEIC", "date": "November 29, 2024", "time": "10:56 AM", "raw_datetime": "2024:11:29 10:56:31", "lat": 30.195952777777777, "lon": -85.80966944444444, "venue": "Dunkin'", "city": "Panama City Beach", "state": "Florida", "country": "United States"}, {"filename": "IMG_3024.jpg", "original": "IMG_3024.HEIC", "date": "November 29, 2024", "time": "8:46 PM", "raw_datetime": "2024:11:29 20:46:56", "lat": 30.445733333333333, "lon": -85.87513055555554, "venue": "Ebro Card Casino & Racebook", "city": "Ebro", "state": "Florida", "country": "United States"}, {"filename": "IMG_3097.jpg", "original": "IMG_3097.HEIC", "date": "December 01, 2024", "time": "1:37 PM", "raw_datetime": "2024:12:01 13:37:17", "lat": 32.531394444444445, "lon": -84.96952777777778, "venue": "Starbucks Coffee Company", "city": "Columbus", "state": "Georgia", "country": "United States"}, {"filename": "IMG_3098.jpg", "original": "IMG_3098.HEIC", "date": "December 01, 2024", "time": "1:37 PM", "raw_datetime": "2024:12:01 13:37:25", "lat": 32.53141111111111, "lon": -84.96952777777778, "venue": "Starbucks Coffee Company", "city": "Columbus", "state": "Georgia", "country": "United States"}, {"filename": "IMG_3099.jpg", "original": "IMG_3099.HEIC", "date": "December 01, 2024", "time": "4:58 PM", "raw_datetime": "2024:12:01 16:58:55", "lat": 34.034838888888885, "lon": -84.05270277777778, "venue": "Starbucks Coffee Company", "city": "Suwanee", "state": "Georgia", "country": "United States"}, {"filename": "IMG_3102.jpg", "original": "IMG_3102.HEIC", "date": "December 02, 2024", "time": "5:24 PM", "raw_datetime": "2024:12:02 17:24:47", "lat": 35.855811111111116, "lon": -80.07193888888888, "venue": "Sheetz", "city": "Thomasville", "state": "North Carolina", "country": "United States"}, {"filename": "IMG_3104.jpg", "original": "IMG_3104.HEIC", "date": "December 02, 2024", "time": "7:57 PM", "raw_datetime": "2024:12:02 19:57:45", "lat": 37.32490555555556, "lon": -79.19072777777778, "venue": "Tesla Supercharger", "city": "Lynchburg", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3155.jpg", "original": "IMG_3155.HEIC", "date": "December 22, 2024", "time": "5:10 PM", "raw_datetime": "2024:12:22 17:10:21", "lat": 39.10585833333334, "lon": -77.53894722222222, "venue": "New Balance Factory Store", "city": "Leesburg", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3169.jpg", "original": "IMG_3169.HEIC", "date": "December 23, 2024", "time": "6:28 PM", "raw_datetime": "2024:12:23 18:28:13", "lat": 39.18939722222222, "lon": -76.67034166666667, "venue": "Shell", "city": "Baltimore", "state": "Maryland", "country": "United States"}, {"filename": "IMG_3443.jpg", "original": "IMG_3443.HEIC", "date": "December 27, 2024", "time": "11:12 AM", "raw_datetime": "2024:12:27 11:12:18", "lat": 25.777175, "lon": -80.18543333333334, "venue": "Pier 5 Market", "city": "Miami", "state": "Florida", "country": "United States"}, {"filename": "IMG_3587.jpg", "original": "IMG_3587.HEIC", "date": "January 20, 2025", "time": "1:37 PM", "raw_datetime": "2025:01:20 13:37:12", "lat": 39.11696111111111, "lon": -77.54013888888889, "venue": "Primo Water Refill & Exchange", "city": "Leesburg", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3597.jpg", "original": "IMG_3597.HEIC", "date": "January 25, 2025", "time": "6:06 PM", "raw_datetime": "2025:01:25 18:06:06", "lat": 38.92644444444444, "lon": -77.51984444444444, "venue": "The Home Depot", "city": "Chantilly", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3627.jpg", "original": "IMG_3627.HEIC", "date": "February 02, 2025", "time": "1:12 PM", "raw_datetime": "2025:02:02 13:12:52", "lat": 38.945163888888885, "lon": -77.52001944444444, "venue": "IHOP", "city": "Sterling", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3690.jpg", "original": "IMG_3690.HEIC", "date": "February 15, 2025", "time": "6:19 PM", "raw_datetime": "2025:02:15 18:19:04", "lat": 38.85978333333333, "lon": -77.30238333333332, "venue": "Bif Furniture", "city": "Fairfax", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3702.jpg", "original": "IMG_3702.HEIC", "date": "February 16, 2025", "time": "3:03 PM", "raw_datetime": "2025:02:16 15:03:20", "lat": 39.114272222222226, "lon": -77.53864166666666, "venue": "Taco Bell", "city": "Leesburg", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3731.jpg", "original": "IMG_3731.HEIC", "date": "February 24, 2025", "time": "12:24 PM", "raw_datetime": "2025:02:24 12:24:57", "lat": 39.021141666666665, "lon": -77.4276888888889, "venue": "Windy City Wire", "city": "Sterling", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3807.jpg", "original": "IMG_3807.HEIC", "date": "March 22, 2025", "time": "6:37 PM", "raw_datetime": "2025:03:22 18:37:43", "lat": 39.0209, "lon": -76.92816111111111, "venue": "ATM", "city": "College Park", "state": "Maryland", "country": "United States"}, {"filename": "IMG_3808.jpg", "original": "IMG_3808.HEIC", "date": "March 22, 2025", "time": "6:37 PM", "raw_datetime": "2025:03:22 18:37:55", "lat": 39.020713888888885, "lon": -76.928025, "venue": "Male Bathroom", "city": "College Park", "state": "Maryland", "country": "United States"}, {"filename": "IMG_3852.jpg", "original": "IMG_3852.HEIC", "date": "April 01, 2025", "time": "8:14 PM", "raw_datetime": "2025:04:01 20:14:26", "lat": 38.961736111111115, "lon": -77.49664444444444, "venue": "Fair Price International Market Loudoun", "city": "Dulles", "state": "Virginia", "country": "United States"}, {"filename": "IMG_3948.jpg", "original": "IMG_3948.HEIC", "date": "April 06, 2025", "time": "2:28 PM", "raw_datetime": "2025:04:06 14:28:58", "lat": 38.984497222222224, "lon": -76.85307222222221, "venue": "Sri Siva Vishnu Temple", "city": "Lanham", "state": "Maryland", "country": "United States"}, {"filename": "IMG_4058.jpg", "original": "IMG_4058.HEIC", "date": "April 12, 2025", "time": "5:37 PM", "raw_datetime": "2025:04:12 17:37:46", "lat": 37.10331388888889, "lon": -77.54408333333333, "venue": "South Carson Rest Area", "city": "Dinwiddie", "state": "Virginia", "country": "United States"}, {"filename": "IMG_4863.jpg", "original": "IMG_4863.HEIC", "date": "May 07, 2025", "time": "7:53 PM", "raw_datetime": "2025:05:07 19:53:27", "lat": 38.949638888888884, "lon": -77.41043888888889, "venue": "Country Oven", "city": "Herndon", "state": "Virginia", "country": "United States"}, {"filename": "IMG_4865.jpg", "original": "IMG_4865.HEIC", "date": "May 07, 2025", "time": "7:53 PM", "raw_datetime": "2025:05:07 19:53:32", "lat": 38.949619444444444, "lon": -77.41050833333334, "venue": "Country Oven", "city": "Herndon", "state": "Virginia", "country": "United States"}, {"filename": "IMG_5422.jpg", "original": "IMG_5422.HEIC", "date": "May 31, 2025", "time": "5:13 PM", "raw_datetime": "2025:05:31 17:13:51", "lat": 63.41758333333333, "lon": -19.00163611111111, "venue": "N1", "city": "Vík", "state": "Mýrdalshreppur", "country": "Iceland"}, {"filename": "IMG_5474.jpg", "original": "IMG_5474.HEIC", "date": "June 01, 2025", "time": "12:27 PM", "raw_datetime": "2025:06:01 12:27:53", "lat": 64.04843888888888, "lon": -16.179336111111112, "venue": "Jökulsárlón Glacier Lagoon Boat Tours and Cafe", "city": "Höfn", "state": "Sveitarfélagið Hornafjörður", "country": "Iceland"}, {"filename": "IMG_5497.jpg", "original": "IMG_5497.HEIC", "date": "June 01, 2025", "time": "5:58 PM", "raw_datetime": "2025:06:01 17:58:39", "lat": 63.417449999999995, "lon": -18.99920277777778, "venue": "Krónan Vík", "city": "Vík", "state": "Mýrdalshreppur", "country": "Iceland"}, {"filename": "IMG_5511.jpg", "original": "IMG_5511.HEIC", "date": "June 01, 2025", "time": "7:54 PM", "raw_datetime": "2025:06:01 19:54:57", "lat": 63.75168611111111, "lon": -20.235575, "venue": "Orkan", "city": "Hvolsvöllur", "state": "Rangárþing eystra", "country": "Iceland"}, {"filename": "IMG_5528.jpg", "original": "IMG_5528.HEIC", "date": "June 02, 2025", "time": "1:51 PM", "raw_datetime": "2025:06:02 13:51:04", "lat": 63.99464444444445, "lon": -22.549583333333334, "venue": "KFC", "city": "Njarðvík", "state": "Reykjanesbær", "country": "Iceland"}, {"filename": "IMG_5664.jpg", "original": "IMG_5664.HEIC", "date": "June 07, 2025", "time": "2:35 PM", "raw_datetime": "2025:06:07 14:35:38", "lat": 39.285152777777775, "lon": -76.60825277777778, "venue": "National Aquarium Gift Shop", "city": "Baltimore", "state": "Maryland", "country": "United States"}, {"filename": "IMG_5721.jpg", "original": "IMG_5721.HEIC", "date": "June 08, 2025", "time": "1:06 PM", "raw_datetime": "2025:06:08 13:06:19", "lat": 38.661474999999996, "lon": -78.49137777777779, "venue": "Burger King", "city": "Luray", "state": "Virginia", "country": "United States"}, {"filename": "IMG_5921.jpg", "original": "IMG_5921.HEIC", "date": "June 15, 2025", "time": "5:36 PM", "raw_datetime": "2025:06:15 17:36:52", "lat": 39.105922222222226, "lon": -77.53895555555556, "venue": "Bath & Body Works", "city": "Leesburg", "state": "Virginia", "country": "United States"}, {"filename": "IMG_5932.jpg", "original": "IMG_5932.HEIC", "date": "June 19, 2025", "time": "8:45 PM", "raw_datetime": "2025:06:19 20:45:00", "lat": 38.93710833333333, "lon": -77.52021111111111, "venue": "Michaels", "city": "Dulles", "state": "Virginia", "country": "United States"}, {"filename": "IMG_5937.jpg", "original": "IMG_5937.HEIC", "date": "June 20, 2025", "time": "8:29 PM", "raw_datetime": "2025:06:20 20:29:42", "lat": 38.937552777777775, "lon": -77.54210555555555, "venue": "Arby's", "city": "Chantilly", "state": "Virginia", "country": "United States"}, {"filename": "IMG_5994.jpg", "original": "IMG_5994.HEIC", "date": "June 22, 2025", "time": "6:06 PM", "raw_datetime": "2025:06:22 18:06:59", "lat": 38.88966111111111, "lon": -77.033425, "venue": "Washington Monument Lodge", "city": "Washington", "state": "District of Columbia", "country": "United States"}, {"filename": "IMG_5995.jpg", "original": "IMG_5995.HEIC", "date": "June 22, 2025", "time": "6:07 PM", "raw_datetime": "2025:06:22 18:07:01", "lat": 38.88966666666666, "lon": -77.03365277777777, "venue": "Washington Monument Lodge", "city": "Washington", "state": "District of Columbia", "country": "United States"}, {"filename": "IMG_6106.jpg", "original": "IMG_6106.HEIC", "date": "June 26, 2025", "time": "6:17 PM", "raw_datetime": "2025:06:26 18:17:16", "lat": 39.89868611111111, "lon": -80.14599722222223, "venue": "Dunkin'", "city": "Waynesburg", "state": "Pennsylvania", "country": "United States"}, {"filename": "IMG_6354.jpg", "original": "IMG_6354.HEIC", "date": "June 27, 2025", "time": "2:38 PM", "raw_datetime": "2025:06:27 14:38:16", "lat": 40.44103888888888, "lon": -79.80466388888888, "venue": "Sri Venkateswara Temple", "city": "Pittsburgh", "state": "Pennsylvania", "country": "United States"}, {"filename": "IMG_6379.jpg", "original": "IMG_6379.HEIC", "date": "June 27, 2025", "time": "5:38 PM", "raw_datetime": "2025:06:27 17:38:40", "lat": 40.43593333333333, "lon": -80.006775, "venue": "Sheraton Pittsburgh Hotel at Station Square", "city": "Pittsburgh", "state": "Pennsylvania", "country": "United States"}, {"filename": "IMG_6419.jpg", "original": "IMG_6419.HEIC", "date": "June 28, 2025", "time": "1:07 PM", "raw_datetime": "2025:06:28 13:07:06", "lat": 42.45740555555556, "lon": -79.31225555555555, "venue": "Taco Bell / KFC", "city": "Dunkirk", "state": "New York", "country": "United States"}, {"filename": "IMG_6536.jpg", "original": "IMG_6536.HEIC", "date": "June 28, 2025", "time": "10:27 PM", "raw_datetime": "2025:06:28 22:27:15", "lat": 43.08575555555556, "lon": -79.06399444444445, "venue": "Murugan Cafe | South Indian Vegetarian Restaurant", "city": "Niagara Falls", "state": "New York", "country": "United States"}, {"filename": "IMG_6610.jpg", "original": "IMG_6610.HEIC", "date": "July 04, 2025", "time": "11:18 PM", "raw_datetime": "2025:07:04 23:18:22", "lat": 38.97855277777778, "lon": -77.43580555555556, "venue": "Raunaq Mela/Market Fresh Food Court", "city": "Sterling", "state": "Virginia", "country": "United States"}, {"filename": "IMG_6633.jpg", "original": "IMG_6633.HEIC", "date": "July 05, 2025", "time": "12:10 PM", "raw_datetime": "2025:07:05 12:10:29", "lat": 39.029608333333336, "lon": -77.48626666666667, "venue": "Virginia Tire & Auto of Ashburn Farms", "city": "Ashburn", "state": "Virginia", "country": "United States"}, {"filename": "IMG_6696.jpg", "original": "IMG_6696.HEIC", "date": "July 10, 2025", "time": "8:58 PM", "raw_datetime": "2025:07:10 20:58:13", "lat": 38.97219166666667, "lon": -77.55121666666666, "venue": "Hal & Berni Hanson Park Playground", "city": "Aldie", "state": "Virginia", "country": "United States"}, {"filename": "IMG_6809.jpg", "original": "IMG_6809.HEIC", "date": "August 06, 2025", "time": "1:03 PM", "raw_datetime": "2025:08:06 13:03:42", "lat": 39.177788888888884, "lon": -76.84361944444444, "venue": "Burger King", "city": "Columbia", "state": "Maryland", "country": "United States"}, {"filename": "IMG_6812.jpg", "original": "IMG_6812.HEIC", "date": "August 07, 2025", "time": "5:42 PM", "raw_datetime": "2025:08:07 17:42:11", "lat": 38.937911111111106, "lon": -77.52154444444444, "venue": "Dunkin'", "city": "Sterling", "state": "Virginia", "country": "United States"}, {"filename": "IMG_6877.jpg", "original": "IMG_6877.HEIC", "date": "August 15, 2025", "time": "9:42 PM", "raw_datetime": "2025:08:15 21:42:26", "lat": 36.85452777777778, "lon": -76.20759444444445, "venue": "Biryani Hub", "city": "Norfolk", "state": "Virginia", "country": "United States"}];
+const STORAGE_KEY = 'hd_edits';
+
+function getEdits() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveEdits(edits) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+}
+
+function getPhotoData(idx) {
+  const p = PHOTOS[idx];
+  const edits = getEdits();
+  const ov = edits[p.filename] || {};
+  return {
+    filename: p.filename,
+    venue:    ov.venue    !== undefined ? ov.venue    : (p.venue    || ''),
+    city:     ov.city     !== undefined ? ov.city     : (p.city     || ''),
+    state:    ov.state    !== undefined ? ov.state    : (p.state    || ''),
+    country:  ov.country  !== undefined ? ov.country  : (p.country  || ''),
+    date:     p.date  || '',
+    time:     p.time  || '',
+    edited:   !!edits[p.filename],
+  };
+}
+
+function locationStr(d) {
+  return [d.city, d.state, d.country].filter(Boolean).join(', ');
+}
+function datetimeStr(d) {
+  return [d.date, d.time].filter(Boolean).join(' · ');
+}
+
+// ── Build grid ──────────────────────────────────────────────────────────────
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  PHOTOS.forEach((p, idx) => {
+    const d = getPhotoData(idx);
+    const loc = locationStr(d);
+    const dt  = datetimeStr(d);
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.idx = idx;
+    card.innerHTML = `
+      <div class="photo-wrap" title="Click to open slideshow">
+        <img src="photos/${p.filename}" alt="${d.venue || 'Hand dryer'}" loading="lazy">
+      </div>
+      <div class="caption">
+        <div class="venue ${d.venue ? '' : 'unknown'}">${d.venue || 'Location unknown'}${d.edited ? '<span class="edited-badge">edited</span>' : ''}</div>
+        ${loc ? `<div class="location">${loc}</div>` : ''}
+        ${dt  ? `<div class="datetime">${dt}</div>`  : ''}
+        <button class="edit-btn">&#9998; Edit</button>
+      </div>
+      <div class="edit-form">
+        <label>Venue / Place name</label>
+        <input class="f-venue" type="text" value="${escHtml(d.venue)}">
+        <label>City</label>
+        <input class="f-city" type="text" value="${escHtml(d.city)}">
+        <label>State / Region</label>
+        <input class="f-state" type="text" value="${escHtml(d.state)}">
+        <label>Country</label>
+        <input class="f-country" type="text" value="${escHtml(d.country)}">
+        <div class="edit-actions">
+          <button class="btn-save">Save</button>
+          <button class="btn-cancel">Cancel</button>
+        </div>
+      </div>`;
+
+    // Photo click → slideshow
+    card.querySelector('.photo-wrap').addEventListener('click', () => openSlideshow(idx));
+
+    // Edit button
+    card.querySelector('.edit-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      card.querySelector('.edit-form').classList.toggle('open');
+    });
+
+    // Save
+    card.querySelector('.btn-save').addEventListener('click', () => {
+      const edits = getEdits();
+      edits[p.filename] = {
+        venue:   card.querySelector('.f-venue').value.trim(),
+        city:    card.querySelector('.f-city').value.trim(),
+        state:   card.querySelector('.f-state').value.trim(),
+        country: card.querySelector('.f-country').value.trim(),
+      };
+      saveEdits(edits);
+      buildGrid(); // re-render
+      if (ssOpen) updateSlideshow(ssIdx);
+    });
+
+    // Cancel
+    card.querySelector('.btn-cancel').addEventListener('click', () => {
+      card.querySelector('.edit-form').classList.remove('open');
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function escHtml(s) {
+  return (s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── Slideshow ────────────────────────────────────────────────────────────────
+let ssIdx = 0, ssOpen = false;
+
+function openSlideshow(idx) {
+  ssIdx = idx;
+  ssOpen = true;
+  document.getElementById('slideshow').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  updateSlideshow(ssIdx);
+}
+
+function closeSlideshow() {
+  ssOpen = false;
+  document.getElementById('slideshow').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function updateSlideshow(idx) {
+  ssIdx = (idx + PHOTOS.length) % PHOTOS.length;
+  const d = getPhotoData(ssIdx);
+  const loc = locationStr(d);
+  const dt  = datetimeStr(d);
+  document.getElementById('ss-img').src = 'photos/' + d.filename;
+  const venueEl = document.getElementById('ss-venue');
+  venueEl.textContent = d.venue || 'Location unknown';
+  venueEl.className = d.venue ? '' : 'unknown';
+  document.getElementById('ss-location').textContent = loc;
+  document.getElementById('ss-datetime').textContent = dt;
+  document.getElementById('ss-counter').textContent = (ssIdx + 1) + ' / ' + PHOTOS.length;
+}
+
+document.getElementById('ss-prev').addEventListener('click', () => updateSlideshow(ssIdx - 1));
+document.getElementById('ss-next').addEventListener('click', () => updateSlideshow(ssIdx + 1));
+document.getElementById('ss-close').addEventListener('click', closeSlideshow);
+document.getElementById('btn-slideshow').addEventListener('click', () => openSlideshow(0));
+
+// Edit from slideshow — scroll to card and open its edit form
+document.getElementById('ss-edit-btn').addEventListener('click', () => {
+  closeSlideshow();
+  setTimeout(() => {
+    const card = document.querySelector(`.card[data-idx="${ssIdx}"]`);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.querySelector('.edit-form').classList.add('open');
+    }
+  }, 100);
+});
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (!ssOpen) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') updateSlideshow(ssIdx + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   updateSlideshow(ssIdx - 1);
+  if (e.key === 'Escape') closeSlideshow();
+});
+
+// ── Export edits ─────────────────────────────────────────────────────────────
+document.getElementById('btn-export').addEventListener('click', () => {
+  const edits = getEdits();
+  if (!Object.keys(edits).length) {
+    alert('No edits saved yet. Edit some locations first.');
+    return;
+  }
+  document.getElementById('export-text').value = JSON.stringify(edits, null, 2);
+  document.getElementById('export-modal').classList.add('open');
+});
+document.getElementById('btn-close-export').addEventListener('click', () => {
+  document.getElementById('export-modal').classList.remove('open');
+});
+document.getElementById('btn-copy').addEventListener('click', () => {
+  const ta = document.getElementById('export-text');
+  ta.select();
+  document.execCommand('copy');
+  document.getElementById('btn-copy').textContent = 'Copied!';
+  setTimeout(() => document.getElementById('btn-copy').textContent = 'Copy to clipboard', 2000);
+});
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+buildGrid();
+</script>
 </body>
 </html>
