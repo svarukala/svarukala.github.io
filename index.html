@@ -34,6 +34,32 @@
         .game-link:hover {
             background-color: #f0f0f0;
         }
+        .btn-featured {
+            display: block;
+            margin: 1.5em 0 1em;
+            padding: 1em 1.5em;
+            background-color: #1a73e8;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .btn-featured:hover {
+            background-color: #1558b0;
+            transform: translateY(-1px);
+        }
+        .btn-featured span {
+            font-size: 0.85em;
+            font-weight: normal;
+            display: block;
+            opacity: 0.85;
+            margin-top: 3px;
+        }
     </style>
 </head>
 <body>
@@ -49,7 +75,11 @@
         <a href="MoneyMoney/index.html" class="game-link">Money Money - Learn About Money!</a>
         
         <!-- Add more links to other games here -->
-        <a href="HandDryers/index.html" class="game-link">Hand Dryer Collection</a>
+
+        <a href="HandDryers/index.html" class="btn-featured">
+            Hand Dryer Collection
+            <span>66 locations &mdash; restaurants, stores, airports &amp; more</span>
+        </a>
     </div>
 </body>
 </html>
